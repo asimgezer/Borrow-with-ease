@@ -2,6 +2,8 @@
 
 Borrow With Ease is a retro checklist-style website for tracking game night items and who is borrowing them. It is built with HTML, CSS and JavaScript.
 
+https://asimgezer.github.io/Borrow-with-ease/
+
 ## How to use it
 
 1. Download the project or clone this repository, then open `index.html` in your browser. No installation or server is required.
