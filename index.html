@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f1e7">
+    <title>Borrow With Ease | Game night lending list</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">✓</span> Borrow With Ease</a>
+            <span class="save-status" id="save-status"><span aria-hidden="true" class="save-dot"></span> Saved on this device</span>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <section class="intro" aria-labelledby="page-title">
+            <div class="intro-note"><span aria-hidden="true">✷</span> MY GAME NIGHT</div>
+            <h1 id="page-title">The lending list<span>.</span></h1>
+            <p>Keep track of your stuff, who's got it, and what's back.</p>
+        </section>
+
+        <div class="desk">
+            <section class="loan-card" aria-label="Inventory and loans">
+                <div class="card-tab"><span aria-hidden="true">+</span> NEW ENTRY</div>
+                <section class="loan-card-content inventory-entry" aria-labelledby="inventory-title">
+                    <h2 id="inventory-title">Add an item</h2>
+                    <p class="form-intro">Add something you own to the available list.</p>
+                    <form id="inventory-form" novalidate>
+                        <div class="field">
+                            <label for="inventory-item">Item name</label>
+                            <input id="inventory-item" name="inventory-item" placeholder="e.g. Controller" required maxlength="100" autocomplete="off" aria-describedby="inventory-item-error">
+                            <p id="inventory-item-error" class="field-error" hidden></p>
+                        </div>
+                        <button class="primary-button inventory-button" type="submit"><span aria-hidden="true">＋</span> Add available item</button>
+                        <p id="inventory-message" class="form-message" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+                <section class="loan-card-content loan-entry" aria-labelledby="loan-title">
+                    <h2 id="loan-title">Lend an item</h2>
+                    <p class="form-intro">Choose an available item and record who has it.</p>
+
+                    <form id="loan-form" novalidate>
+                        <div class="field">
+                            <label for="person">Borrower's name</label>
+                            <input id="person" name="person" placeholder="e.g. Max" required maxlength="80" autocomplete="off" aria-describedby="person-error">
+                            <p id="person-error" class="field-error" hidden></p>
+                        </div>
+                        <div class="field">
+                            <label for="item">Available item</label>
+                            <select id="item" name="item" required aria-describedby="item-hint item-error">
+                                <option value="" disabled selected>No available items</option>
+                            </select>
+                            <p id="item-hint" class="field-hint">Add an item to your list before lending.</p>
+                            <p id="item-error" class="field-error" hidden></p>
+                        </div>
+                        <button class="primary-button" type="submit"><span aria-hidden="true">＋</span> Register loan</button>
+                        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+                <div class="card-foot"><span aria-hidden="true">↳</span> Cross it off when they give it back.</div>
+            </section>
+
+            <section class="ledger" aria-labelledby="ledger-title">
+                <div class="ledger-holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="ledger-content">
+                    <header class="ledger-header">
+                        <div>
+                            <h2 id="ledger-title">My stuff</h2>
+                            <p id="item-summary">0 items in your list</p>
+                        </div>
+                        <div class="ledger-stamp" aria-hidden="true">LOAN<br>TRACKER</div>
+                    </header>
+
+                    <div class="stats" aria-label="Inventory totals">
+                        <div class="stat"><span id="total-count" class="stat-number">0</span><span class="stat-label">Total items</span></div>
+                        <div class="stat"><span id="borrowed-count" class="stat-number borrowed-number">0</span><span class="stat-label">Borrowed</span></div>
+                        <div class="stat"><span id="available-count" class="stat-number available-number">0</span><span class="stat-label">Available</span></div>
+                    </div>
+
+                    <div class="list-tools">
+                        <div class="filters" role="group" aria-label="Filter items by status">
+                            <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+                            <button type="button" class="filter" data-filter="borrowed" aria-pressed="false">Borrowed</button>
+                            <button type="button" class="filter" data-filter="available" aria-pressed="false">Available</button>
+                        </div>
+                        <div class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find an item" aria-label="Search items or borrowers"></div>
+                    </div>
+
+                    <ul id="item-list" class="item-list" aria-label="Lending checklist"></ul>
+                    <div id="empty-state" class="empty-state">
+                        <div class="empty-icon" aria-hidden="true"><span>✓</span><i></i><span>□</span><i></i><span>□</span><i></i></div>
+                        <h3 id="empty-title">Nothing on the list yet</h3>
+                        <p id="empty-text">Add an available item to start your inventory.</p>
+                    </div>
+                    <p id="list-message" class="screen-reader" role="status" aria-live="polite"></p>
+                    <p id="reset-message" class="reset-message" role="status"></p>
+                </div>
+                <footer class="ledger-footer">
+                    <span>THE LENDING LIST</span>
+                    <button id="reset-items" class="reset-button" type="button" disabled><span aria-hidden="true">↻</span> Reset available items</button>
+                </footer>
+            </section>
+        </div>
+
+        <footer class="page-footer">Made for sharing. <span aria-hidden="true">✳</span> Your list stays saved in this browser.</footer>
+    </main>
+
+    <dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+        <h2 id="reset-title">Are you sure?</h2>
+        <p id="reset-description"></p>
+        <div class="reset-dialog-actions">
+            <button id="cancel-reset" class="item-action" type="button" autofocus>Cancel</button>
+            <button id="confirm-reset" class="primary-button" type="button">Yes, reset available items</button>
+        </div>
+    </dialog>
+</body>
+</html>
